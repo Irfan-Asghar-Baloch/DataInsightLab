@@ -1,0 +1,38 @@
+# Python
+.venv
+venv
+__pycache__
+.pyc
+
+# Frontend
+node_modules
+dist
+.tsbuildinfo
+
+# Environment and secrets
+.env
+.env.
+!.env.example
+
+# Local datasets
+Backenddata
+.csv
+.xlsx
+.xls
+
+# Logs
+.log
+
+# Editor settings
+.vscode
+.idea
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local datasets
+Backend/data/
+*.csv
+*.xlsx
+*.xls
