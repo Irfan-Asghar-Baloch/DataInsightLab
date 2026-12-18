@@ -1,2 +1,16 @@
+[project]
+name = "datainsightlab-backend"
+version = "1.0.0"
+requires-python = ">=3.14,<3.15"
+
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pandas",
+    "numpy",
+    "python-multipart",
+    "reportlab"
+]
+
 [tool.vercel]
 entrypoint = "api:app"
