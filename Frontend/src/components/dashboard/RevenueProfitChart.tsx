@@ -5,29 +5,40 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
   Legend,
+  ResponsiveContainer,
 } from "recharts";
 
 import Panel from "../common/Panel";
-import { serviceData } from "../../data/dashboardData";
+import type { ServiceAnalytics } from "../../types/dashboard";
 
-function RevenueProfitChart() {
+interface RevenueProfitChartProps {
+  data: ServiceAnalytics[];
+}
+
+function RevenueProfitChart({
+  data,
+}: RevenueProfitChartProps) {
   return (
     <Panel
       title="Revenue vs Profit"
-      subtitle="Recorded revenue and calculated profit"
+      subtitle="Financial performance by service"
     >
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
-            data={serviceData}
-            barGap={5}
-            margin={{ top: 10, right: 10, left: -10, bottom: 0 }}
+            data={data}
+            margin={{
+              top: 20,
+              right: 10,
+              left: 0,
+              bottom: 5,
+            }}
+            barGap={6}
           >
             <CartesianGrid
+              strokeDasharray="3 3"
               vertical={false}
-              strokeDasharray="4 4"
               stroke="#e2e8f0"
             />
 
@@ -41,28 +52,30 @@ function RevenueProfitChart() {
             <YAxis
               axisLine={false}
               tickLine={false}
-              tickFormatter={(value) => `${value / 1000}k`}
               tick={{ fontSize: 12, fill: "#64748b" }}
+              tickFormatter={(value) =>
+                Math.abs(value) >= 1000
+                  ? `${value / 1000}k`
+                  : String(value)
+              }
             />
 
             <Tooltip
-              cursor={{ fill: "#f8fafc" }}
-              contentStyle={{
-                borderRadius: "10px",
-                border: "1px solid #e2e8f0",
-              }}
+              cursor={{ fill: "#f1f5f9" }}
+              formatter={(value) =>
+                `Rs. ${Number(value).toLocaleString("en-PK")}`
+              }
             />
 
             <Legend
               iconType="circle"
-              iconSize={9}
               wrapperStyle={{ fontSize: 12 }}
             />
 
             <Bar
               dataKey="revenue"
               name="Revenue"
-              fill="#a5b4fc"
+              fill="#2563eb"
               radius={[5, 5, 0, 0]}
               maxBarSize={40}
             />
@@ -70,7 +83,7 @@ function RevenueProfitChart() {
             <Bar
               dataKey="profit"
               name="Profit"
-              fill="#86d9b6"
+              fill="#10b981"
               radius={[5, 5, 0, 0]}
               maxBarSize={40}
             />

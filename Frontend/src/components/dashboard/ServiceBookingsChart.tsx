@@ -11,9 +11,24 @@ import {
 } from "recharts";
 
 import Panel from "../common/Panel";
-import { serviceData } from "../../data/dashboardData";
+import type { ServiceAnalytics } from "../../types/dashboard";
 
-function ServiceBookingsChart() {
+interface ServiceBookingsChartProps {
+  data: ServiceAnalytics[];
+}
+
+const COLORS = [
+  "#2563eb",
+  "#60a5fa",
+  "#10b981",
+  "#34d399",
+  "#818cf8",
+  "#f59e0b",
+];
+
+function ServiceBookingsChart({
+  data,
+}: ServiceBookingsChartProps) {
   return (
     <Panel
       title="Service Bookings"
@@ -22,12 +37,17 @@ function ServiceBookingsChart() {
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
-            data={serviceData}
-            margin={{ top: 20, right: 10, left: -20, bottom: 0 }}
+            data={data}
+            margin={{
+              top: 25,
+              right: 10,
+              left: -20,
+              bottom: 5,
+            }}
           >
             <CartesianGrid
+              strokeDasharray="3 3"
               vertical={false}
-              strokeDasharray="4 4"
               stroke="#e2e8f0"
             />
 
@@ -39,38 +59,34 @@ function ServiceBookingsChart() {
             />
 
             <YAxis
-              allowDecimals={false}
               axisLine={false}
               tickLine={false}
-              domain={[0, 4]}
+              allowDecimals={false}
+              domain={[0, "auto"]}
               tick={{ fontSize: 12, fill: "#64748b" }}
             />
 
             <Tooltip
-              cursor={{ fill: "#f8fafc" }}
-              contentStyle={{
-                borderRadius: "10px",
-                border: "1px solid #e2e8f0",
-              }}
+              cursor={{ fill: "#f1f5f9" }}
             />
 
             <Bar
               dataKey="bookings"
               name="Bookings"
               radius={[6, 6, 0, 0]}
-              maxBarSize={65}
+              maxBarSize={55}
             >
-              {serviceData.map((item) => (
+              {data.map((item, index) => (
                 <Cell
                   key={item.service}
-                  fill={item.color}
+                  fill={COLORS[index % COLORS.length]}
                 />
               ))}
 
               <LabelList
                 dataKey="bookings"
                 position="top"
-                fill="#334155"
+                fill="#475569"
                 fontSize={12}
               />
             </Bar>
